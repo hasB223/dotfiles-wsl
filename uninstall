@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+rm -rf $HOME/.config/nvim
+rm -rf $HOME/.tmux.conf
+rm -f $HOME/.local/bin/t
+rm -rf $HOME/.local/share/nvim
+
+echo "dotfiles-wsl configurations have been uninstalled."

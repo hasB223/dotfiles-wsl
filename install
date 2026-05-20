@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -e
+
+DOTFILES=$(cd $(dirname "${BASH_SOURCE[0]}") && pwd)
+
+echo "==> Linking tmux config..."
+rm -rf $HOME/.tmux.conf
+ln -s $DOTFILES/tmux/tmux.conf $HOME/.tmux.conf
+
+echo "==> Linking nvim config..."
+rm -rf $HOME/.config/nvim
+ln -s $DOTFILES/nvim $HOME/.config/nvim
+
+echo "==> Creating nvim backup directory..."
+mkdir -p $HOME/.vim/nvim_backups
+
+echo "==> Linking t script..."
+mkdir -p $HOME/.local/bin
+rm -rf $HOME/.local/bin/t
+ln -s $DOTFILES/scripts/t $HOME/.local/bin/t
+
+echo ""
+echo "==> Done!"
+echo ""
+echo "NOTE: Open nvim and run :PackerSync to install all plugins."
